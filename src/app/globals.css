@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+  Semantic colour tokens. Components only use these names (bg-canvas, text-ink, border-line…),
+  and each theme below just swaps the values — so adding a theme never touches a component.
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-canvas: var(--canvas); /* page background */
+  --color-surface: var(--surface); /* cards */
+  --color-ink: var(--ink); /* headings, strong text */
+  --color-body: var(--body); /* paragraph text */
+  --color-muted: var(--muted); /* captions, dates */
+  --color-line: var(--line); /* borders */
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent); /* text on an accent fill */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Themes ── (keep in sync with src/lib/themes.ts) */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --surface: #18181b;
+  --ink: #fafafa;
+  --body: #a1a1aa;
+  --muted: #71717a;
+  --line: rgb(255 255 255 / 0.1);
+  --accent: #8b7cf6;
+  --accent-2: #22d3ee;
+  --on-accent: #09090b;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --ink: #09090b;
+  --body: #52525b;
+  --muted: #71717a;
+  --line: rgb(0 0 0 / 0.1);
+  --accent: #6d28d9;
+  --accent-2: #0891b2;
+  --on-accent: #ffffff;
+}
+
+/* Gen-Z: acid lime + hot pink on black */
+[data-theme="cyber"] {
+  color-scheme: dark;
+  --canvas: #050505;
+  --surface: #101010;
+  --ink: #f4ffe0;
+  --body: #a3a3a3;
+  --muted: #737373;
+  --line: rgb(198 255 0 / 0.16);
+  --accent: #c6ff00;
+  --accent-2: #ff2bd6;
+  --on-accent: #050505;
+}
+
+/* Gen-Z: 80s vaporwave — pink & cyan on deep purple */
+[data-theme="vapor"] {
+  color-scheme: dark;
+  --canvas: #140a24;
+  --surface: #22113a;
+  --ink: #fdf2ff;
+  --body: #c9b8de;
+  --muted: #8f7cad;
+  --line: rgb(255 113 206 / 0.2);
+  --accent: #ff71ce;
+  --accent-2: #01cdfe;
+  --on-accent: #140a24;
+}
+
+/* Gen-Z: calm matcha — sage green & clay on cream */
+[data-theme="matcha"] {
+  color-scheme: light;
+  --canvas: #f3f0e4;
+  --surface: #fbfaf4;
+  --ink: #1f2a1c;
+  --body: #4b5a45;
+  --muted: #7a8672;
+  --line: rgb(31 42 28 / 0.13);
+  --accent: #4d7c0f;
+  --accent-2: #c2410c;
+  --on-accent: #fbfaf4;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-canvas font-sans text-body antialiased;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+  color: var(--ink);
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Faint grid that fades out towards the edges — used behind the hero. */
+.bg-grid {
+  --grid: color-mix(in oklab, var(--ink) 5%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--ink) 0%, var(--accent) 50%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Entrance animations, pure CSS so content never depends on JavaScript ── */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Plays once on page load (hero). */
+.reveal-load {
+  animation: reveal-up 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Plays as the element scrolls into view; browsers without support simply show it. */
+@supports (animation-timeline: view()) {
+  .reveal-scroll {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-load,
+  .reveal-scroll {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
 }
