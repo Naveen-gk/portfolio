@@ -9,12 +9,13 @@ import {
   Languages,
   Mail,
   MapPin,
-  ScanText,
   Server,
+  ShieldCheck,
   Sparkles,
   SquareKanban,
   Trophy,
 } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
 import {
   achievements,
   certifications,
@@ -29,6 +30,7 @@ import {
   type SkillGroup,
 } from "@/content/profile";
 import { cn } from "@/lib/utils";
+import { Carousel } from "./carousel";
 import { ProfilePhoto } from "./profile-photo";
 import { Reveal } from "./reveal";
 import { SpotlightCard } from "./spotlight-card";
@@ -45,7 +47,7 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-5xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-32 sm:pt-40 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <Reveal onLoad>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-ink/[0.03] px-3 py-1 text-xs text-ink/80">
+            <p className="glass relative inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-ink/80">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
@@ -75,7 +77,7 @@ export function Hero() {
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-ink/5"
+              className="glass relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-0.5"
             >
               <Mail className="size-4" /> Get in touch
             </a>
@@ -146,29 +148,42 @@ export function About() {
 
 /* ───────────────────────────── Work ───────────────────────────── */
 
+const featuredProjects = projects.filter((p) => p.featured);
+const otherProjects = projects.filter((p) => !p.featured);
+
 export function Work() {
   return (
     <Section id="work">
       <SectionHeading eyebrow="Selected work" title="Things I've built.">
         From production document-AI systems to deep-learning research.
       </SectionHeading>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {projects.map((p, i) => (
-          <Reveal key={p.title} delay={(i % 2) * 0.08} className={cn(p.featured && "md:col-span-2")}>
-            <ProjectCard project={p} />
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="mt-8">
-        <a
-          href={profile.socials.github}
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-2 text-sm text-ink/80 hover:text-ink"
+      {/* Featured (current) work stays full width; everything else slides in one row. */}
+      {featuredProjects.map((p) => (
+        <Reveal key={p.title} className="mb-4">
+          <ProjectCard project={p} />
+        </Reveal>
+      ))}
+      {/* One Reveal around the whole row: a per-card scroll animation would bind to the
+          horizontal scroller instead of the page and never play. */}
+      <Reveal>
+        <Carousel
+          label="More projects"
+          footer={
+            <a
+              href={profile.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 text-sm text-ink/80 hover:text-ink"
+            >
+              <GithubIcon className="size-4" /> More on GitHub
+              <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          }
         >
-          <GithubIcon className="size-4" /> More on GitHub
-          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+          {otherProjects.map((p) => (
+            <ProjectCard key={p.title} project={p} />
+          ))}
+        </Carousel>
       </Reveal>
     </Section>
   );
@@ -229,40 +244,50 @@ export function ExperienceSection() {
   return (
     <Section id="experience">
       <SectionHeading eyebrow="Experience" title="Where I've worked." />
-      <ol className="relative space-y-12 border-l border-line pl-8">
+      {/* Timeline: dates | line + dot | logo | details. The line sits in the
+          gap after the 8rem date column; below sm the dates move above the role. */}
+      <ol className="relative space-y-12 sm:before:absolute sm:before:inset-y-2 sm:before:left-[9.75rem] sm:before:w-px sm:before:bg-line">
         {experience.map((job, i) => (
           <li key={job.company} className="relative">
-            <Reveal delay={i * 0.05}>
+            <Reveal delay={i * 0.05} className="flex gap-4 sm:gap-6">
+              <div className="hidden w-36 shrink-0 whitespace-nowrap pt-1 text-right font-mono text-xs leading-5 text-muted sm:block">
+                <p>{job.period}</p>
+                <p>{job.location}</p>
+              </div>
               <span
+                aria-hidden
                 className={cn(
-                  "absolute -left-[37px] top-1.5 size-2.5 rounded-full ring-4 ring-canvas",
+                  "absolute left-[9.75rem] top-2.5 hidden size-2.5 -translate-x-1/2 rounded-full ring-4 ring-canvas sm:block",
                   job.current ? "bg-emerald-400" : "bg-muted",
                 )}
               />
-              <p className="font-mono text-xs text-muted">
-                {job.period} · {job.location}
-              </p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">{job.role}</h3>
-              <p className="mt-0.5 font-medium text-ink/80">
-                {job.company}
-                {job.current && (
-                  <span className="ml-2 rounded-full bg-emerald-500/10 px-2 py-0.5 align-middle text-[11px] font-medium text-emerald-500">
-                    Current
-                  </span>
-                )}
-              </p>
-              <ul className="mt-4 max-w-3xl space-y-2 text-[15px] leading-relaxed">
-                {job.points.map((pt) => (
-                  <li key={pt} className="flex gap-2.5">
-                    <span className="mt-2.5 size-1 shrink-0 rounded-full bg-muted" />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {job.tags.map((t) => (
-                  <Tag key={t}>{t}</Tag>
-                ))}
+              <OrgLogo name={job.company} logo={job.logo} className="size-12 sm:size-16" />
+              <div className="min-w-0 flex-1">
+                <p className="mb-2 font-mono text-xs text-muted sm:hidden">
+                  {job.period} · {job.location}
+                </p>
+                <h3 className="text-xl font-semibold tracking-tight text-ink">{job.role}</h3>
+                <p className="mt-0.5 font-medium text-ink/80">
+                  {job.company}
+                  {job.current && (
+                    <span className="ml-2 rounded-full bg-emerald-500/10 px-2 py-0.5 align-middle text-[11px] font-medium text-emerald-500">
+                      Current
+                    </span>
+                  )}
+                </p>
+                <ul className="mt-4 max-w-3xl space-y-2 text-[15px] leading-relaxed">
+                  {job.points.map((pt) => (
+                    <li key={pt} className="flex gap-2.5">
+                      <span className="mt-2.5 size-1 shrink-0 rounded-full bg-muted" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {job.tags.map((t) => (
+                    <Tag key={t}>{t}</Tag>
+                  ))}
+                </div>
               </div>
             </Reveal>
           </li>
@@ -277,7 +302,7 @@ export function ExperienceSection() {
 const skillIcons: Record<SkillGroup["icon"], typeof Brain> = {
   brain: Brain,
   server: Server,
-  scan: ScanText,
+  shield: ShieldCheck,
   database: Database,
   cloud: Cloud,
   kanban: SquareKanban,
@@ -325,12 +350,15 @@ export function Education() {
             <CardTitle icon={GraduationCap}>Education</CardTitle>
             <ul className="mt-5 space-y-5">
               {education.map((e) => (
-                <li key={e.degree}>
-                  <p className="font-medium text-ink">{e.degree}</p>
-                  <p className="text-sm">{e.school}</p>
-                  <p className="mt-1 font-mono text-xs text-muted">
-                    {e.period} · {e.note}
-                  </p>
+                <li key={e.degree} className="flex gap-4">
+                  <OrgLogo name={e.school} logo={e.logo} className="size-12" />
+                  <div className="min-w-0">
+                    <p className="font-medium text-ink">{e.degree}</p>
+                    <p className="text-sm">{e.school}</p>
+                    <p className="mt-1 font-mono text-xs text-muted">
+                      {e.period} · {e.note}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -380,6 +408,34 @@ export function Education() {
   );
 }
 
+// Square logo tile shared by Experience and Education. Logo files are
+// pre-padded squares on white, so every tile crops them the same way.
+function OrgLogo({ name, logo, className }: { name: string; logo?: StaticImageData; className?: string }) {
+  return (
+    <div className={cn("relative shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-line", className)}>
+      {logo ? (
+        <Image src={logo} alt={`${name} logo`} sizes="64px" className="size-full object-cover" />
+      ) : (
+        <LogoFallback name={name} />
+      )}
+    </div>
+  );
+}
+
+// Shown when an organisation has no logo file: initials of its first two
+// capitalised words, skipping legal suffixes ("Pvt.", "Ltd", "LLP").
+function LogoFallback({ name }: { name: string }) {
+  const initials = name
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w) && !/^(pvt|ltd|llp|inc)\.?$/i.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("");
+  return (
+    <span className="grid size-full place-items-center font-mono text-sm font-semibold text-neutral-500">{initials}</span>
+  );
+}
+
 function CardTitle({ icon: Icon, children }: { icon: typeof Brain; children: string }) {
   return (
     <h3 className="flex items-center gap-2.5 font-semibold text-ink">
@@ -394,7 +450,7 @@ export function Contact() {
   return (
     <Section id="contact">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-surface/50 px-6 py-16 text-center sm:px-12">
+        <div className="glass relative overflow-hidden rounded-3xl px-6 py-16 text-center sm:px-12">
           <div aria-hidden className="absolute left-1/2 top-0 h-48 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[100px]" />
           <p className="relative font-mono text-xs uppercase tracking-[0.2em] text-accent">Contact</p>
           <h2 className="relative mx-auto mt-4 max-w-xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

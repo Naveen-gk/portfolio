@@ -3,7 +3,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-// A card with a soft glow that follows the cursor.
+// A liquid-glass card with a soft glow that follows the cursor; it lifts slightly on hover.
 export function SpotlightCard({ children, className }: { children: ReactNode; className?: string }) {
   function onMove(e: MouseEvent<HTMLDivElement>) {
     const r = e.currentTarget.getBoundingClientRect();
@@ -15,7 +15,7 @@ export function SpotlightCard({ children, className }: { children: ReactNode; cl
     <div
       onMouseMove={onMove}
       className={cn(
-        "group relative h-full overflow-hidden rounded-2xl border border-line bg-surface/40 transition-colors duration-300 hover:border-ink/20",
+        "glass group relative h-full overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-0.5",
         className,
       )}
     >

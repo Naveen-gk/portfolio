@@ -11,7 +11,7 @@ export function ProfilePhoto() {
         className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-accent/30 via-transparent to-accent-2/25 blur-2xl"
       />
 
-      <div className="relative rotate-2 rounded-[2rem] border border-line bg-surface/60 p-2 shadow-2xl backdrop-blur transition-transform duration-500 hover:rotate-0">
+      <div className="glass relative rotate-2 rounded-[2rem] p-2 transition-transform duration-500 hover:rotate-0">
         <div className="relative overflow-hidden rounded-[1.6rem]">
           <Image
             src={photo}
@@ -25,7 +25,7 @@ export function ProfilePhoto() {
         </div>
       </div>
 
-      <p className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/90 px-4 py-2 text-xs text-ink shadow-xl backdrop-blur">
+      <p className="glass glass-thick absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs text-ink">
         <span className="relative flex size-2">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
           <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />

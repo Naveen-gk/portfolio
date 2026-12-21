@@ -71,7 +71,7 @@ export function ThemeSwitcher() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-2xl shadow-black/20">
+        <div className="glass glass-thick absolute right-0 top-full z-50 mt-3 w-60 rounded-2xl p-1.5">
           <p className="px-2.5 pb-1.5 pt-1 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">Theme</p>
           <ul>
             {themes.map((t) => {

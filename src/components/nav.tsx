@@ -41,14 +41,23 @@ export function Nav() {
     };
   }, []);
 
+  const solid = scrolled || open;
+
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
-        scrolled || open ? "border-line bg-canvas/70 backdrop-blur-xl" : "border-transparent",
-      )}
-    >
-      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* Full-width glass bar that fades in once the page scrolls. It is a sibling layer,
+          not the nav's parent: a backdrop-filter on an ancestor would stop the theme menu
+          from blurring the page behind it. The diagonal rim suits cards, not a bar, so it
+          is swapped for a plain bottom border. */}
+      <div
+        aria-hidden
+        className={cn(
+          "glass absolute inset-0 border-b border-line transition-opacity duration-300 after:hidden",
+          solid ? "opacity-100" : "opacity-0",
+        )}
+      />
+
+      <nav className="relative mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <a href="#top" className="flex items-center gap-2.5 text-sm font-medium text-ink">
           <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 font-mono text-xs font-bold text-on-accent">
             {profile.initials}
@@ -72,7 +81,7 @@ export function Nav() {
                 {active === l.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-ink/[0.08]"
+                    className="absolute inset-0 rounded-full bg-ink/[0.07] shadow-[inset_0_1px_0_0_var(--glass-shine),inset_0_0_0_1px_var(--line)]"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                   />
                 )}
@@ -96,7 +105,7 @@ export function Nav() {
       </nav>
 
       {open && (
-        <ul className="border-t border-line px-6 py-3 md:hidden">
+        <ul className="relative border-t border-line px-6 py-3 md:hidden">
           {links.map((l) => (
             <li key={l.id}>
               <a

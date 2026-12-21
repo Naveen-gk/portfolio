@@ -1,6 +1,12 @@
 // Single source of truth for everything shown on the site.
 // To update the portfolio, edit this file — the components only render it.
 
+import type { StaticImageData } from "next/image";
+import annaUniversityLogo from "@/assets/logos/anna-university.png";
+import cycesLogo from "@/assets/logos/cyces.png";
+import digitusLogo from "@/assets/logos/digitus.png";
+import oracuzLogo from "@/assets/logos/oracuz.png";
+
 export type Link = { label: string; href: string };
 
 export type Highlight = {
@@ -14,6 +20,8 @@ export type Experience = {
   period: string;
   location: string;
   current?: boolean;
+  // Square logo (src/assets/logos). Leave out to show the fallback tile.
+  logo?: StaticImageData;
   points: string[];
   tags: string[];
 };
@@ -30,7 +38,7 @@ export type Project = {
 
 export type SkillGroup = {
   title: string;
-  icon: "brain" | "server" | "scan" | "database" | "cloud" | "kanban";
+  icon: "brain" | "server" | "shield" | "database" | "cloud" | "kanban";
   items: string[];
 };
 
@@ -51,7 +59,7 @@ export const profile = {
   about: [
     "I'm an AI/ML engineer who builds generative-AI systems that read messy, real-world documents and turn them into structured, production-ready output.",
     "My work covers the whole path to production — OCR and LLM pipelines, FastAPI services, PostgreSQL data models, automated tests, and the Linux servers they run on. Before moving into engineering full-time I ran Agile delivery as an Associate Delivery Manager, so I care as much about shipping predictably as about the model itself.",
-    "I hold an M.Tech in Information Technology from Madras Institute of Technology and I'm working towards my PMP certification.",
+    "I hold an M.Tech in Information Technology from Anna University, MIT Campus, Chennai.",
   ],
 };
 
@@ -66,6 +74,7 @@ export const experience: Experience[] = [
     period: "Oct 2025 — Present",
     location: "Bengaluru, India",
     current: true,
+    logo: digitusLogo,
     points: [
       "Building generative-AI solutions that turn unstructured documents into structured, production-ready output.",
       "Designing REST APIs with FastAPI and Pydantic validation, backed by PostgreSQL and SQLAlchemy.",
@@ -79,6 +88,7 @@ export const experience: Experience[] = [
     role: "Associate Delivery Manager (Intern)",
     period: "Jul 2025 — Sep 2025",
     location: "Chennai, India",
+    logo: cycesLogo,
     points: [
       "Orchestrated Agile sprints, reaching a 95% sprint completion rate and cutting backlog spillover by 20%.",
       "Implemented Jira dashboards for delivery governance, reducing weekly reporting time.",
@@ -91,6 +101,7 @@ export const experience: Experience[] = [
     role: "Web UI Developer (Intern)",
     period: "Dec 2022 — Feb 2023",
     location: "Trivandrum, India",
+    logo: oracuzLogo,
     points: [
       "Delivered 3 UI enhancements that improved task completion speed.",
       "Contributed to sprint planning and retrospectives, helping ship 2 major updates on time.",
@@ -102,7 +113,7 @@ export const experience: Experience[] = [
 
 export const projects: Project[] = [
   {
-    title: "Document AI Extraction",
+    title: "AI Based Label Generation",
     context: "Professional work · Private",
     summary:
       "An end-to-end pipeline that reads messy, multi-format documents and turns them into clean, structured data that downstream systems can use.",
@@ -111,7 +122,7 @@ export const projects: Project[] = [
       "LLM-based extraction validated against typed schemas",
       "API-first backend with a relational data model and automated tests",
     ],
-    tags: ["FastAPI", "LLMs", "OCR", "OpenCV", "PostgreSQL"],
+    tags: ["FastAPI", "LLMs", "OCR", "OpenCV", "PostgreSQL", "ZPL"],
     featured: true,
   },
   {
@@ -168,52 +179,53 @@ export const skills: SkillGroup[] = [
   {
     title: "AI & Machine Learning",
     icon: "brain",
-    items: ["OpenAI API", "Gemini 2.5 Pro", "LLM pipelines", "Prompt engineering", "scikit-learn", "Deep learning", "HDBSCAN"],
+    items: ["LLM pipelines", "AI orchestration", "Workflow design", "MCP integrations", "LLM evaluation", "OCR & document parsing", "OpenCV"],
   },
   {
     title: "Backend & APIs",
     icon: "server",
-    items: ["Python 3.12", "FastAPI", "Pydantic v2", "SQLAlchemy", "REST APIs", "Streamlit", "pytest"],
+    items: ["Python", "REST APIs", "Pydantic", "Swagger / OpenAPI", "pytest", "Streamlit"],
   },
   {
-    title: "Document AI & Vision",
-    icon: "scan",
-    items: ["PaddleOCR", "Tesseract", "OpenCV", "Pillow", "PDF / Office parsing"],
+    title: "Security",
+    icon: "shield",
+    items: ["API authentication", "Bearer tokens", "Protected API docs", "Input validation", "Access control"],
   },
   {
     title: "Data & Databases",
     icon: "database",
-    items: ["PostgreSQL 16", "Alembic", "pandas", "NumPy", "SciPy", "Tableau"],
+    items: ["PostgreSQL", "SQL", "MongoDB", "NumPy", "Tableau"],
   },
   {
     title: "Cloud & DevOps",
     icon: "cloud",
-    items: ["Docker", "Linux (Ubuntu)", "Nginx", "Microsoft Azure", "Git & GitHub"],
+    items: ["Docker", "Linux (Ubuntu)", "Nginx", "Server hosting", "AceCloud", "Git & GitHub"],
   },
   {
     title: "Delivery & Leadership",
     icon: "kanban",
-    items: ["Agile / Scrum", "Jira", "Sprint planning", "Risk management", "Stakeholder management"],
+    items: ["Agile / Scrum", "Jira", "Sprint planning", "Risk management", "Team management"],
   },
 ];
 
 export const education = [
   {
     degree: "M.Tech, Information Technology",
-    school: "Madras Institute of Technology, Chennai",
-    period: "2025",
+    school: "Anna University, MIT Campus - Chennai",
+    period: "2023 — 2025",
     note: "CGPA 7.5",
+    logo: annaUniversityLogo,
   },
   {
     degree: "B.E., Computer Science & Engineering",
-    school: "University College of Engineering, Nagercoil",
-    period: "2023",
+    school: "Anna University, UCE Campus - Nagercoil",
+    period: "2019 — 2023",
     note: "CGPA 7.7",
+    logo: annaUniversityLogo,
   },
 ];
 
 export const certifications = [
-  "PMP — in progress",
   "IBM Developer Skills — Cloud",
   "Python — HackerRank",
   "Problem Solving — HackerRank",
@@ -221,8 +233,8 @@ export const certifications = [
 ];
 
 export const achievements = [
-  "Placement Representative at MIT — coordinated placements for 200+ students with 15+ recruiters.",
   "Recognised at a National Seminar for an outstanding poster on IT sustainability and business impact.",
+  "Placement Representative for the Department of IT at Anna University, MIT Campus — coordinated placement activities.",
 ];
 
-export const languages = ["English (Professional)", "Tamil (Native)", "Malayalam (Bilingual)"];
+export const languages = ["English (Professional)", "Tamil (Native)", "Malayalam (Conversational)"];
