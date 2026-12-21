@@ -40,7 +40,7 @@ export const profile = {
   initials: "GN",
   role: "AI/ML Engineer",
   location: "Bengaluru, India",
-  currently: "Building document AI at Digitus",
+  currently: "Building document AI systems",
   tagline:
     "I build production AI systems — from LLM and OCR pipelines to the APIs, databases and servers that run them.",
   email: "gogilanaveenk@gmail.com",
@@ -49,7 +49,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/gogilanaveenk/",
   },
   about: [
-    "I'm an AI/ML engineer at Digitus Business Solutions, where I build generative-AI systems that read messy, real-world documents and turn them into structured, production-ready output.",
+    "I'm an AI/ML engineer who builds generative-AI systems that read messy, real-world documents and turn them into structured, production-ready output.",
     "My work covers the whole path to production — OCR and LLM pipelines, FastAPI services, PostgreSQL data models, automated tests, and the Linux servers they run on. Before moving into engineering full-time I ran Agile delivery as an Associate Delivery Manager, so I care as much about shipping predictably as about the model itself.",
     "I hold an M.Tech in Information Technology from Madras Institute of Technology and I'm working towards my PMP certification.",
   ],
@@ -67,13 +67,12 @@ export const experience: Experience[] = [
     location: "Bengaluru, India",
     current: true,
     points: [
-      "Building a generative-AI platform that turns customer specification documents (PDF, Word, Excel, PowerPoint, images) into printer-ready industrial labels.",
-      "Designed the versioned FastAPI service with Pydantic v2 validation, bearer-token auth and protected API docs, backed by PostgreSQL 16 through SQLAlchemy.",
-      "Built the document-AI pipeline: OpenCV preprocessing, OCR with PaddleOCR and Tesseract, and structured extraction with OpenAI and Gemini 2.5 Pro.",
-      "Generate ZPL label code with barcode and Data Matrix encoding, verified by decoding with zxing-cpp; previews render through Labelary with a local fallback.",
-      "Deployed on a Linux server behind Nginx and covered the API with 118 automated pytest tests.",
+      "Building generative-AI solutions that turn unstructured documents into structured, production-ready output.",
+      "Designing REST APIs with FastAPI and Pydantic validation, backed by PostgreSQL and SQLAlchemy.",
+      "Developing document-AI pipelines that combine image preprocessing, OCR and LLM-based structured extraction.",
+      "Writing automated test suites and deploying services on Linux.",
     ],
-    tags: ["Python", "FastAPI", "LLMs", "OCR", "PostgreSQL", "Docker", "Nginx"],
+    tags: ["Python", "FastAPI", "LLMs", "OCR", "PostgreSQL", "Docker"],
   },
   {
     company: "Cyces Innovation Labs LLP",
@@ -81,7 +80,7 @@ export const experience: Experience[] = [
     period: "Jul 2025 — Sep 2025",
     location: "Chennai, India",
     points: [
-      "Orchestrated 3+ Agile sprints (15+ user stories each), reaching a 95% sprint completion rate and cutting backlog spillover by 20%.",
+      "Orchestrated Agile sprints, reaching a 95% sprint completion rate and cutting backlog spillover by 20%.",
       "Implemented Jira dashboards for delivery governance, reducing weekly reporting time.",
       "Ran stakeholder sessions to clarify requirements, lowering change requests, and led risk identification to minimise sprint interruptions.",
     ],
@@ -103,17 +102,16 @@ export const experience: Experience[] = [
 
 export const projects: Project[] = [
   {
-    title: "AI Label Generation Platform",
-    context: "Digitus · Current · Private codebase",
+    title: "Document AI Extraction",
+    context: "Professional work · Private",
     summary:
-      "An end-to-end system that reads customer specification documents and generates printer-ready industrial labels — replacing hours of manual label design.",
+      "An end-to-end pipeline that reads messy, multi-format documents and turns them into clean, structured data that downstream systems can use.",
     points: [
-      "Multi-format ingestion (PDF, Word, Excel, PowerPoint, images) with OCR and OpenCV clean-up",
-      "LLM extraction with two providers (OpenAI, Gemini 2.5 Pro) validated by Pydantic schemas",
-      "ZPL output with barcode / Data Matrix generation and decode-back verification",
-      "FastAPI + PostgreSQL backend, 118 pytest tests, deployed behind Nginx",
+      "Multi-format ingestion with OCR and image clean-up",
+      "LLM-based extraction validated against typed schemas",
+      "API-first backend with a relational data model and automated tests",
     ],
-    tags: ["FastAPI", "OpenAI", "Gemini", "PaddleOCR", "OpenCV", "PostgreSQL", "ZPL"],
+    tags: ["FastAPI", "LLMs", "OCR", "OpenCV", "PostgreSQL"],
     featured: true,
   },
   {
@@ -180,7 +178,7 @@ export const skills: SkillGroup[] = [
   {
     title: "Document AI & Vision",
     icon: "scan",
-    items: ["PaddleOCR", "Tesseract", "OpenCV", "Pillow", "PDF / Office parsing", "Barcodes & Data Matrix", "ZPL"],
+    items: ["PaddleOCR", "Tesseract", "OpenCV", "Pillow", "PDF / Office parsing"],
   },
   {
     title: "Data & Databases",

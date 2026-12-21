@@ -1,4 +1,4 @@
-﻿import {
+import {
   ArrowRight,
   ArrowUpRight,
   Award,
@@ -34,7 +34,7 @@ import { Reveal } from "./reveal";
 import { SpotlightCard } from "./spotlight-card";
 import { GithubIcon, LinkedinIcon, Section, SectionHeading, Tag } from "./ui";
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────────────────────────── Hero ───────────────────────────── */
 
 export function Hero() {
   return (
@@ -114,7 +114,7 @@ function SocialLinks({ className }: { className?: string }) {
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ About â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────────────────────────── About ───────────────────────────── */
 
 export function About() {
   return (
@@ -144,7 +144,7 @@ export function About() {
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Work â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────────────────────────── Work ───────────────────────────── */
 
 export function Work() {
   return (
@@ -223,7 +223,7 @@ function ProjectCard({ project: p }: { project: Project }) {
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Experience â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────────────────────────── Experience ───────────────────────────── */
 
 export function ExperienceSection() {
   return (
@@ -240,7 +240,7 @@ export function ExperienceSection() {
                 )}
               />
               <p className="font-mono text-xs text-muted">
-                {job.period} Â· {job.location}
+                {job.period} · {job.location}
               </p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">{job.role}</h3>
               <p className="mt-0.5 font-medium text-ink/80">
@@ -272,7 +272,7 @@ export function ExperienceSection() {
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Skills â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────────────────────────── Skills ───────────────────────────── */
 
 const skillIcons: Record<SkillGroup["icon"], typeof Brain> = {
   brain: Brain,
@@ -287,7 +287,7 @@ export function Skills() {
   return (
     <Section id="skills">
       <SectionHeading eyebrow="Toolkit" title="What I work with.">
-        The stack behind the systems above â€” from model to production server.
+        The stack behind the systems above — from model to production server.
       </SectionHeading>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((g, i) => {
@@ -313,7 +313,7 @@ export function Skills() {
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Education â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────────────────────────── Education ───────────────────────────── */
 
 export function Education() {
   return (
@@ -329,7 +329,7 @@ export function Education() {
                   <p className="font-medium text-ink">{e.degree}</p>
                   <p className="text-sm">{e.school}</p>
                   <p className="mt-1 font-mono text-xs text-muted">
-                    {e.period} Â· {e.note}
+                    {e.period} · {e.note}
                   </p>
                 </li>
               ))}
@@ -388,7 +388,7 @@ function CardTitle({ icon: Icon, children }: { icon: typeof Brain; children: str
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Contact & footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ───────────────────────────── Contact & footer ───────────────────────────── */
 
 export function Contact() {
   return (
@@ -418,7 +418,7 @@ export function Contact() {
   );
 }
 
-// Cached at build time â€” every deploy refreshes it.
+// Cached at build time — every deploy refreshes it.
 async function BuildYear() {
   "use cache";
   return new Date().getFullYear();
@@ -429,9 +429,9 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted sm:flex-row">
         <p>
-          Â© <BuildYear /> {profile.name}
+          © <BuildYear /> {profile.name}
         </p>
-        <p>Built with Next.js, Tailwind CSS & Motion Â· Hosted on Vercel</p>
+        <p>Built with Next.js, Tailwind CSS & Motion · Hosted on Vercel</p>
       </div>
     </footer>
   );
