@@ -41,7 +41,6 @@ import { GithubIcon, LinkedinIcon, Section, SectionHeading, Tag } from "./ui";
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div aria-hidden className="bg-grid absolute inset-0" />
       <div aria-hidden className="absolute left-1/2 top-[-12rem] h-[28rem] w-[52rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px]" />
 
       <div className="relative mx-auto grid max-w-5xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-32 sm:pt-40 lg:grid-cols-[1.25fr_1fr]">

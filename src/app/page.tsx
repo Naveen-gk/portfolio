@@ -1,4 +1,5 @@
 import { Nav } from "@/components/nav";
+import { SectionRail } from "@/components/section-rail";
 import { About, Contact, Education, ExperienceSection, Footer, Hero, Skills, Work } from "@/components/sections";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
         <span />
       </div>
       <Nav />
+      <SectionRail />
       {/* clip (not hidden): the full-width slider must not add a page scrollbar. */}
       <main className="flex-1 overflow-x-clip">
         <Hero />

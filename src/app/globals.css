@@ -23,29 +23,39 @@
 
 :root,
 [data-theme="dark"] {
+  /* Moon night: deep navy sky, moonlit blue accent, silver highlights. */
   color-scheme: dark;
-  --canvas: #09090b;
-  --surface: #18181b;
-  --ink: #fafafa;
-  --body: #a1a1aa;
-  --muted: #71717a;
-  --line: rgb(255 255 255 / 0.1);
-  --accent: #8b7cf6;
-  --accent-2: #22d3ee;
-  --on-accent: #09090b;
+  --canvas: #060b17;
+  --surface: #0f192d;
+  --ink: #f1f6ff;
+  --body: #a3b5cf;
+  --muted: #7088a8;
+  --line: rgb(190 215 255 / 0.12);
+  --accent: #7cc4ff;
+  --accent-2: #dbe7f7;
+  --on-accent: #06101f;
+  --sky: linear-gradient(180deg, #03060f 0%, #08112a 55%, #0e1c3a 100%);
+  --ambient-1: rgb(205 225 255 / 0.4); /* the moon's glow */
+  --ambient-2: rgb(70 130 220 / 0.35);
+  --ambient-3: rgb(90 110 200 / 0.3);
 }
 
 [data-theme="light"] {
+  /* Daylight: clear sky-blue with soft white clouds. */
   color-scheme: light;
-  --canvas: #fafafa;
+  --canvas: #d9ecfb;
   --surface: #ffffff;
-  --ink: #09090b;
-  --body: #52525b;
-  --muted: #71717a;
-  --line: rgb(0 0 0 / 0.1);
-  --accent: #6d28d9;
-  --accent-2: #0891b2;
+  --ink: #0b1f3a;
+  --body: #38506e;
+  --muted: #50688a;
+  --line: rgb(11 31 58 / 0.12);
+  --accent: #0369a1;
+  --accent-2: #0ea5e9;
   --on-accent: #ffffff;
+  --sky: linear-gradient(180deg, #a9d3f5 0%, #cfe6f9 42%, #eaf4fc 100%);
+  --ambient-1: rgb(255 255 255 / 0.95); /* clouds */
+  --ambient-2: rgb(255 255 255 / 0.85);
+  --ambient-3: rgb(255 255 255 / 0.7);
 }
 
 /* Gen-Z: acid lime + hot pink on black */
@@ -92,10 +102,19 @@
 
 html {
   scroll-behavior: smooth;
+  /* The native scrollbar is replaced by the section rail (components/section-rail.tsx).
+     Wheel, touch, keyboard and find-in-page scrolling are unaffected. */
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   @apply bg-canvas font-sans text-body antialiased;
+  /* Themes with a --sky paint a gradient over their canvas colour; others stay flat. */
+  background-image: var(--sky, none);
+  background-attachment: fixed;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -108,16 +127,6 @@ body {
 
 section[id] {
   scroll-margin-top: 5rem;
-}
-
-/* Faint grid that fades out towards the edges — used behind the hero. */
-.bg-grid {
-  --grid: color-mix(in oklab, var(--ink) 5%, transparent);
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 100%);
 }
 
 /* ── Liquid glass ──
@@ -145,6 +154,11 @@ section[id] {
     0 0 0 1px color-mix(in oklab, var(--ink) 7%, transparent),
     0 12px 32px -14px color-mix(in oklab, var(--ink) 22%, transparent);
   --ambient-opacity: 0.4; /* accent washes look louder on a light page */
+}
+
+/* Daylight's blobs are white clouds, so they run at full strength to read against the sky. */
+[data-theme="light"] {
+  --ambient-opacity: 1;
 }
 
 /* Pair with relative / absolute / fixed: the rim is positioned against the element. */
@@ -215,14 +229,14 @@ section[id] {
   left: -14rem;
   width: 44rem;
   height: 44rem;
-  background: color-mix(in oklab, var(--accent) 45%, transparent);
+  background: var(--ambient-1, color-mix(in oklab, var(--accent) 45%, transparent));
 }
 .ambient > span:nth-child(2) {
   top: 35%;
   right: -16rem;
   width: 38rem;
   height: 38rem;
-  background: color-mix(in oklab, var(--accent-2) 32%, transparent);
+  background: var(--ambient-2, color-mix(in oklab, var(--accent-2) 32%, transparent));
   animation-duration: 48s;
   animation-delay: -14s;
 }
@@ -231,7 +245,7 @@ section[id] {
   left: 22%;
   width: 32rem;
   height: 32rem;
-  background: color-mix(in oklab, var(--accent) 30%, transparent);
+  background: var(--ambient-3, color-mix(in oklab, var(--accent) 30%, transparent));
   animation-duration: 56s;
   animation-delay: -28s;
 }
